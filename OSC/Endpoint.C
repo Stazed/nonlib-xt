@@ -425,6 +425,15 @@ Endpoint::osc_sig_disconnect ( const char *path, const char *types, lo_arg **arg
         return 0;
     }
 
+    if ( s->_direction == Signal::Output )
+    {
+        DMESSAGE( "Peer %s has disconnected from signal %s",
+                  their_name, our_name );
+
+        ep->del_translation( their_name );
+        return 0;
+    }
+
     return 0;
 }
 
